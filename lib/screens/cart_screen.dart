@@ -14,7 +14,6 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
 
-    // watch in build(): this screen redraws whenever the cart changes.
     final cart = context.watch<CartBloc>().state;
 
     return Scaffold(
@@ -94,7 +93,6 @@ class CartScreen extends StatelessWidget {
                 children: [
                   Text('Items: $count', style: TextStyle(color: scheme.outline, fontSize: 15)),
                   const SizedBox(width: 12),
-                  // FittedBox shrinks a long total on small screens instead of overflowing
                   Expanded(
                     child: FittedBox(
                       alignment: Alignment.centerRight,
@@ -112,7 +110,6 @@ class CartScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      // read in a click handler: just SEND the event, no subscription
                       onPressed: () => context.read<CartBloc>().add(const ClearCartEvent()),
                       icon: const Icon(Icons.delete_sweep_outlined),
                       label: const Text('Clear All'),

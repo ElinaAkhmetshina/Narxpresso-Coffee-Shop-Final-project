@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocs/cart/cart_bloc.dart';
 import '../blocs/cart/cart_event.dart';
+import '../blocs/favorites/favorites_cubit.dart';
 import '../models/product.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/category_badge.dart';
@@ -12,15 +13,8 @@ import 'cart_screen.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final Product product;
-  final bool isFavorite;
-  final VoidCallback onToggleFavorite;
 
-  const ProductDetailScreen({
-    super.key,
-    required this.product,
-    required this.isFavorite,
-    required this.onToggleFavorite,
-  });
+  const ProductDetailScreen({super.key, required this.product});
 
   @override
   State<ProductDetailScreen> createState() => _ProductDetailScreenState();
@@ -29,23 +23,11 @@ class ProductDetailScreen extends StatefulWidget {
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
-  late bool _isFavorite;
-
-  @override
-  void initState() {
-    super.initState();
-    _isFavorite = widget.isFavorite;
-  }
 
   @override
   void dispose() {
     _pageController.dispose();
     super.dispose();
-  }
-
-  void _toggleFavorite() {
-    setState(() => _isFavorite = !_isFavorite);
-    widget.onToggleFavorite();
   }
 
   void _showShareSheet() {
@@ -130,6 +112,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final product = widget.product;
     final primary = Theme.of(context).colorScheme.primary;
 
+    final isFavorite = context.watch<FavoritesCubit>().state.contains(product.id);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(product.title, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -137,9 +121,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            tooltip: _isFavorite ? 'Remove from favorites' : 'Add to favorites',
-            icon: Icon(_isFavorite ? Icons.bookmark : Icons.bookmark_border),
-            onPressed: _toggleFavorite,
+            tooltip: isFavorite ? 'Remove from favorites' : 'Add to favorites',
+            icon: Icon(isFavorite ? Icons.bookmark : Icons.bookmark_border),
+            onPressed: () => context.read<FavoritesCubit>().toggle(product.id),
           ),
           IconButton(
             tooltip: 'Share',

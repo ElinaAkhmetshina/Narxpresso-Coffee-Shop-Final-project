@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'blocs/cart/cart_bloc.dart';
+import 'blocs/favorites/favorites_cubit.dart';
 import 'screens/registration_screen.dart';
 
 void main() {
@@ -13,8 +14,11 @@ class NarxpressoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<CartBloc>(
-      create: (_) => CartBloc(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<CartBloc>(create: (_) => CartBloc()),
+        BlocProvider<FavoritesCubit>(create: (_) => FavoritesCubit()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Narxpresso',

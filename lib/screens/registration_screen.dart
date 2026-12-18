@@ -55,7 +55,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('User Registration'), centerTitle: true),
+      appBar: AppBar(title: const Text('Join Narxpresso'), centerTitle: true),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
@@ -66,7 +66,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               children: [
                 const Icon(Icons.coffee, size: 64, color: Color(0xFF613A28)),
                 const SizedBox(height: 16),
-                const Text('Create an Account', textAlign: TextAlign.center, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                const Text('Narxpresso', textAlign: TextAlign.center, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 4),
+                const Text('Brewed at Narxoz \u2615 Create your account', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey)),
                 const SizedBox(height: 24),
                 TextFormField(
                   controller: _fullNameController,

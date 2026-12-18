@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocs/cart/cart_bloc.dart';
 import '../blocs/cart/cart_event.dart';
+import '../blocs/favorites/favorites_cubit.dart';
 import '../models/product.dart';
 import '../services/api_service.dart';
 import '../widgets/cart_badge_button.dart';
@@ -35,8 +36,6 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isLoading = true;
   String? _errorMessage;
 
-  final Set<int> _favoriteIds = {};
-
   @override
   void initState() {
     super.initState();
@@ -68,22 +67,10 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  void _toggleFavorite(int productId) {
-    setState(() {
-      if (!_favoriteIds.remove(productId)) _favoriteIds.add(productId);
-    });
-  }
-
   Future<void> _openDetails(Product product) async {
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => ProductDetailScreen(
-          product: product,
-          isFavorite: _favoriteIds.contains(product.id),
-          onToggleFavorite: () => _toggleFavorite(product.id),
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => ProductDetailScreen(product: product)),
     );
   }
 
@@ -107,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_currentIndex == 0
-            ? 'Product Explorer'
+            ? 'Narxpresso Menu'
             : _currentIndex == 1
                 ? 'Favorites'
                 : 'User Profile'),
@@ -124,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedItemColor: const Color(0xFF613A28),
         onTap: (index) => setState(() => _currentIndex = index),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.storefront), label: 'Explore'),
+          BottomNavigationBarItem(icon: Icon(Icons.local_cafe), label: 'Menu'),
           BottomNavigationBarItem(icon: Icon(Icons.bookmark), label: 'Favorites'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
@@ -133,12 +120,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildFavoritesTab() {
-    final favorites = _products.where((p) => _favoriteIds.contains(p.id)).toList();
+    final favoriteIds = context.watch<FavoritesCubit>().state;
+    final favorites = _products.where((p) => favoriteIds.contains(p.id)).toList();
 
     if (favorites.isEmpty) {
       return const Center(
         child: Text(
-          'No favorite items yet!\nOpen a product and tap the bookmark icon.',
+          'No favorites yet!\nOpen a drink and tap the bookmark icon.',
           textAlign: TextAlign.center,
           style: TextStyle(color: Colors.grey, fontSize: 16),
         ),
@@ -170,7 +158,11 @@ class _HomeScreenState extends State<HomeScreen> {
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             subtitle: Text(product.formattedPrice),
-            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            trailing: IconButton(
+              tooltip: 'Remove from favorites',
+              icon: const Icon(Icons.bookmark_remove_outlined),
+              onPressed: () => context.read<FavoritesCubit>().toggle(product.id),
+            ),
             onTap: () => _openDetails(product),
           ),
         );

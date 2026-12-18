@@ -18,7 +18,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     if (index == -1) {
       items.add(CartItem(product: event.product, quantity: 1));
     } else {
-      items[index] = items[index].copyWith(quantity: items[index].quantity + 1); // +1
+      items[index] = items[index].copyWith(quantity: items[index].quantity + 1);
     }
 
     emit(CartState.fromItems(items));
@@ -31,7 +31,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
     final current = items[index];
     if (current.quantity > 1) {
-      items[index] = current.copyWith(quantity: current.quantity - 1); // −1
+      items[index] = current.copyWith(quantity: current.quantity - 1);
     } else {
       items.removeAt(index);
     }
