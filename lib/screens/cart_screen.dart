@@ -30,7 +30,7 @@ class CartScreen extends StatelessWidget {
                   child: ListView.separated(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     itemCount: cart.items.length,
-                    separatorBuilder: (_, __) => const Divider(height: 1, indent: 88),
+                    separatorBuilder: (_, _) => const Divider(height: 1, indent: 88),
                     itemBuilder: (context, index) => _CartItemTile(item: cart.items[index]),
                   ),
                 ),

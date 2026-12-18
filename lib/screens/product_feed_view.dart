@@ -44,7 +44,7 @@ class ProductFeedView extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(vertical: 8),
       itemCount: products.length,
-      separatorBuilder: (_, __) => const Divider(height: 1, thickness: 0.5, indent: 96),
+      separatorBuilder: (_, _) => const Divider(height: 1, thickness: 0.5, indent: 96),
       itemBuilder: (context, index) {
         final product = products[index];
         return ListTile(

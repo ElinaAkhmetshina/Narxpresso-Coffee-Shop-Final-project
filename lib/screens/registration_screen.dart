@@ -19,7 +19,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   String _selectedRole = 'Student';
   final List<String> _roles = ['Student', 'Teacher', 'User'];
   bool _obscurePassword = true;
-  bool _obscureConfirmPassword = true;
+  final bool _obscureConfirmPassword = true;
 
   @override
   void dispose() {
@@ -105,7 +105,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 ),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
-                  value: _selectedRole,
+                  initialValue: _selectedRole,
                   decoration: const InputDecoration(labelText: 'User Role', prefixIcon: Icon(Icons.badge_outlined), border: OutlineInputBorder()),
                   items: _roles.map((r) => DropdownMenuItem(value: r, child: Text(r))).toList(),
                   onChanged: (v) => setState(() => _selectedRole = v ?? 'Student'),

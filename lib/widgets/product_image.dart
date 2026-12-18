@@ -29,7 +29,7 @@ class ProductImage extends StatelessWidget {
           ),
         );
       },
-      errorBuilder: (_, __, ___) => _placeholder(),
+      errorBuilder: (_, _, _) => _placeholder(),
     );
   }
 
