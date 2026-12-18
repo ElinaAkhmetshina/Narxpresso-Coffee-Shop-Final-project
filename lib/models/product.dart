@@ -30,6 +30,7 @@ class Product extends Equatable {
     return Product(
       id: _toInt(json['id']),
       title: _toText(json['name'], fallback: 'Untitled item'),
+
       price: rawPrice is num ? (json['price'] as num).toDouble() : _toDouble(rawPrice),
       description: _toText(json['description'], fallback: 'No description available.'),
       category: _toText(json['category'], fallback: 'Other'),
@@ -62,6 +63,17 @@ class Product extends Equatable {
   String get deepLink => 'narxoz://store/product/$id';
 
   List<String> get galleryImages => [imageUrl, imageUrl, imageUrl];
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': title,
+        'price': price,
+        'description': description,
+        'category': category,
+        'image': imageUrl,
+        'rating': rating,
+        'reviewCount': reviewCount,
+      };
 
   @override
   List<Object?> get props =>
