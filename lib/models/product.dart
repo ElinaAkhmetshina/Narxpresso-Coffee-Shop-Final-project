@@ -1,3 +1,5 @@
+/// Narxpresso REST API:
+/// https://6b24c1ac2182f670b7834034.mockapi.io/api/v1/coffees
 class Product {
   final int id;
   final String title;
@@ -20,22 +22,19 @@ class Product {
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
-    final ratingJson = json['rating'];
-    final Map<String, dynamic> ratingMap =
-    ratingJson is Map<String, dynamic> ? ratingJson : <String, dynamic>{};
+    final rawPrice = json['price'];
 
     return Product(
       id: _toInt(json['id']),
-      title: _toText(json['title'], fallback: 'Untitled product'),
-      price: _toDouble(json['price']),
+      title: _toText(json['name'], fallback: 'Untitled item'),
+      price: rawPrice is num ? (json['price'] as num).toDouble() : _toDouble(rawPrice),
       description: _toText(json['description'], fallback: 'No description available.'),
-      category: _toText(json['category'], fallback: 'uncategorized'),
+      category: _toText(json['category'], fallback: 'Other'),
       imageUrl: _toText(json['image'], fallback: ''),
-      rating: _toDouble(ratingMap['rate']),
-      reviewCount: _toInt(ratingMap['count']),
+      rating: _toDouble(json['rating']),
+      reviewCount: _toInt(json['reviewCount']),
     );
   }
-
 
   static double _toDouble(dynamic value) {
     if (value is num) return value.toDouble();
@@ -55,9 +54,20 @@ class Product {
     return text.isEmpty ? fallback : text;
   }
 
-  String get formattedPrice => '\$${price.toStringAsFixed(2)}';
+
+  String get formattedPrice => formatTenge(price);
 
   String get deepLink => 'narxoz://store/product/$id';
 
   List<String> get galleryImages => [imageUrl, imageUrl, imageUrl];
+}
+
+String formatTenge(double amount) {
+  final digits = amount.round().toString();
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(' ');
+    buffer.write(digits[i]);
+  }
+  return '$buffer ₸';
 }
