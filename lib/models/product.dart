@@ -1,6 +1,9 @@
+import 'package:equatable/equatable.dart';
+
 /// Narxpresso REST API:
 /// https://6b24c1ac2182f670b7834034.mockapi.io/api/v1/coffees
-class Product {
+
+class Product extends Equatable {
   final int id;
   final String title;
   final double price;
@@ -54,12 +57,15 @@ class Product {
     return text.isEmpty ? fallback : text;
   }
 
-
   String get formattedPrice => formatTenge(price);
 
   String get deepLink => 'narxoz://store/product/$id';
 
   List<String> get galleryImages => [imageUrl, imageUrl, imageUrl];
+
+  @override
+  List<Object?> get props =>
+      [id, title, price, description, category, imageUrl, rating, reviewCount];
 }
 
 String formatTenge(double amount) {

@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _loadProducts(showSpinner: false); // _isLoading is already true
+    _loadProducts(showSpinner: false);
   }
 
   Future<void> _loadProducts({bool showSpinner = true}) async {

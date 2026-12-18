@@ -275,7 +275,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-  // ───────────── Sticky "Add to Cart" bar ─────────────
+
   Widget _buildBottomBar(Product product) {
     final primary = Theme.of(context).colorScheme.primary;
 

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'blocs/cart/cart_bloc.dart';
 import 'screens/registration_screen.dart';
 
 void main() {
@@ -10,17 +13,20 @@ class NarxpressoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Coffee Shop App',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.brown,
-          primary: const Color(0xFF613A28),
+    return BlocProvider<CartBloc>(
+      create: (_) => CartBloc(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Narxpresso',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.brown,
+            primary: const Color(0xFF613A28),
+          ),
+          useMaterial3: true,
         ),
-        useMaterial3: true,
+        home: const RegistrationScreen(),
       ),
-      home: const RegistrationScreen(),
     );
   }
 }
