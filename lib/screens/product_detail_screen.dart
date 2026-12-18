@@ -317,7 +317,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       ..showSnackBar(
                         SnackBar(
                           behavior: SnackBarBehavior.floating,
-                          duration: const Duration(seconds: 2),
+                          duration: const Duration(seconds: 5),
+                          persist: false,
                           content: Text('Added "${product.title}" to cart!'),
                           action: SnackBarAction(
                             label: 'VIEW CART',
