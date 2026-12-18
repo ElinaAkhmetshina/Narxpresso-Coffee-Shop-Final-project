@@ -175,7 +175,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   const SizedBox(height: 8),
                   Text(
                     product.description,
-                    style: const TextStyle(color: Colors.black87, height: 1.5, fontSize: 15),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurface, height: 1.5, fontSize: 15),
                   ),
                   const SizedBox(height: 16),
                 ],
@@ -233,7 +233,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ],
             ),
           ),
-          // Animated dot indicators
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Row(

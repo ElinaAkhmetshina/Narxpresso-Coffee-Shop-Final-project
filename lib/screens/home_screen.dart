@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../blocs/cart/cart_bloc.dart';
 import '../blocs/cart/cart_event.dart';
 import '../blocs/favorites/favorites_cubit.dart';
+import '../blocs/theme/theme_cubit.dart';
 import '../models/product.dart';
 import '../services/api_service.dart';
 import '../widgets/cart_badge_button.dart';
@@ -108,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: tabs[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
-        selectedItemColor: const Color(0xFF613A28),
+        selectedItemColor: Theme.of(context).colorScheme.primary,
         onTap: (index) => setState(() => _currentIndex = index),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.local_cafe), label: 'Menu'),
@@ -171,37 +172,65 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildProfileTab() {
-    return Padding(
+    final scheme = Theme.of(context).colorScheme;
+
+    final isDarkMode = context.watch<ThemeCubit>().state == ThemeMode.dark;
+
+    return ListView(
       padding: const EdgeInsets.all(24.0),
-      child: Column(
-        children: [
-          const CircleAvatar(
+      children: [
+        Center(
+          child: CircleAvatar(
             radius: 50,
-            backgroundColor: Colors.brown,
-            child: Icon(Icons.person, size: 50, color: Colors.white),
+            backgroundColor: scheme.primary,
+            child: Icon(Icons.person, size: 50, color: scheme.onPrimary),
           ),
-          const SizedBox(height: 16),
-          Text(widget.fullName, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          Text(widget.email, style: const TextStyle(color: Colors.grey, fontSize: 16)),
-          const SizedBox(height: 16),
-          Chip(label: Text('Role: ${widget.role}')),
-          const Spacer(),
-          ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent, foregroundColor: Colors.white),
-            onPressed: () {
-              context.read<CartBloc>().add(const ClearCartEvent());
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (_) => const RegistrationScreen()),
-                (route) => false,
-              );
-            },
-            icon: const Icon(Icons.logout),
-            label: const Text('Log Out'),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          widget.fullName,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          widget.email,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: scheme.outline, fontSize: 16),
+        ),
+        const SizedBox(height: 16),
+        Center(child: Chip(label: Text('Role: ${widget.role}'))),
+        const SizedBox(height: 24),
+
+        Card(
+          child: SwitchListTile(
+            secondary: Icon(isDarkMode ? Icons.dark_mode : Icons.light_mode),
+            title: const Text('Dark Mode'),
+            subtitle: const Text('Saved on this device'),
+            value: isDarkMode,
+            onChanged: (value) => context.read<ThemeCubit>().setDarkMode(value),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 32),
+
+        ElevatedButton.icon(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.redAccent,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+          ),
+          onPressed: () {
+            context.read<CartBloc>().add(const ClearCartEvent());
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (_) => const RegistrationScreen()),
+              (route) => false,
+            );
+          },
+          icon: const Icon(Icons.logout),
+          label: const Text('Log Out'),
+        ),
+      ],
     );
   }
 }

@@ -73,7 +73,6 @@ class CartScreen extends StatelessWidget {
     );
   }
 
-  /// Total price + "Clear All" + "Checkout"
   Widget _buildSummary(BuildContext context, int count, double totalPrice) {
     final scheme = Theme.of(context).colorScheme;
 
