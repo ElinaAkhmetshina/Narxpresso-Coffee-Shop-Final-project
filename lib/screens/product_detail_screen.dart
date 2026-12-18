@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../blocs/cart/cart_bloc.dart';
+import '../blocs/cart/cart_event.dart';
 import '../models/product.dart';
+import '../widgets/cart_badge_button.dart';
 import '../widgets/category_badge.dart';
 import '../widgets/product_image.dart';
+import 'cart_screen.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final Product product;
@@ -141,6 +146,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             icon: const Icon(Icons.share_outlined),
             onPressed: _showShareSheet,
           ),
+          const CartBadgeButton(),
         ],
       ),
       body: SingleChildScrollView(
@@ -243,6 +249,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ],
             ),
           ),
+          // Animated dot indicators
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Row(
@@ -275,7 +282,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
-
   Widget _buildBottomBar(Product product) {
     final primary = Theme.of(context).colorScheme.primary;
 
@@ -304,12 +310,24 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               Expanded(
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        behavior: SnackBarBehavior.floating,
-                        content: Text('Added "${product.title}" to cart!'),
-                      ),
-                    );
+                    context.read<CartBloc>().add(AddProductEvent(product));
+
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          behavior: SnackBarBehavior.floating,
+                          duration: const Duration(seconds: 2),
+                          content: Text('Added "${product.title}" to cart!'),
+                          action: SnackBarAction(
+                            label: 'VIEW CART',
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const CartScreen()),
+                            ),
+                          ),
+                        ),
+                      );
                   },
                   icon: const Icon(Icons.shopping_bag_outlined),
                   label: const Text('Add to Cart'),

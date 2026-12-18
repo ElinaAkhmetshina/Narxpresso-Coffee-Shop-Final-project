@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../blocs/cart/cart_bloc.dart';
+import '../blocs/cart/cart_event.dart';
 import '../models/product.dart';
 import '../widgets/category_badge.dart';
 import '../widgets/product_image.dart';
@@ -84,13 +87,33 @@ class ProductFeedView extends StatelessWidget {
               ],
             ),
           ),
-          trailing: Text(
-            product.formattedPrice,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-              color: Theme.of(context).colorScheme.primary,
-            ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                product.formattedPrice,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 15,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              IconButton(
+                tooltip: 'Add to cart',
+                icon: const Icon(Icons.add_shopping_cart),
+                color: Theme.of(context).colorScheme.primary,
+                onPressed: () {
+                  context.read<CartBloc>().add(AddProductEvent(product));
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(SnackBar(
+                      behavior: SnackBarBehavior.floating,
+                      duration: const Duration(milliseconds: 1200),
+                      content: Text('${product.title} added to cart'),
+                    ));
+                },
+              ),
+            ],
           ),
           onTap: () => onProductTap(product),
         );

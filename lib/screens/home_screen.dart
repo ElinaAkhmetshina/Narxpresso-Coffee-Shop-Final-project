@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../blocs/cart/cart_bloc.dart';
+import '../blocs/cart/cart_event.dart';
 import '../models/product.dart';
 import '../services/api_service.dart';
+import '../widgets/cart_badge_button.dart';
 import '../widgets/product_image.dart';
 import 'product_detail_screen.dart';
 import 'product_feed_view.dart';
@@ -105,10 +109,14 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(_currentIndex == 0
             ? 'Product Explorer'
             : _currentIndex == 1
-            ? 'Favorites'
-            : 'User Profile'),
+                ? 'Favorites'
+                : 'User Profile'),
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Colors.white,
+        actions: const [
+          CartBadgeButton(),
+          SizedBox(width: 4),
+        ],
       ),
       body: tabs[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
@@ -190,10 +198,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent, foregroundColor: Colors.white),
             onPressed: () {
+              context.read<CartBloc>().add(const ClearCartEvent());
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => const RegistrationScreen()),
-                    (route) => false,
+                (route) => false,
               );
             },
             icon: const Icon(Icons.logout),
